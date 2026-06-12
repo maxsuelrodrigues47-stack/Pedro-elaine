@@ -72,6 +72,7 @@ width:100%;
 height:350px;
 object-fit:cover;
 border-radius:15px;
+box-shadow:0 0 15px rgba(255,255,255,.15);
 }
 
 .timeline{
@@ -95,9 +96,40 @@ margin-top:20px;
 text-align:center;
 color:#ff9ac0;
 }
+
+.coracoes{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+pointer-events:none;
+overflow:hidden;
+}
+
+.coracao{
+position:absolute;
+color:#ff4d88;
+animation:subir 8s linear infinite;
+font-size:20px;
+}
+
+@keyframes subir{
+0%{
+transform:translateY(100vh);
+opacity:1;
+}
+100%{
+transform:translateY(-100px);
+opacity:0;
+}
+}
 </style>
 </head>
+
 <body>
+
+<div class="coracoes" id="coracoes"></div>
 
 <div class="hero">
 <div>
@@ -143,10 +175,9 @@ Com carinho,
 <h2 style="text-align:center;">Nossas Fotos 📸</h2>
 
 <div class="gallery">
-<img src="20260530_134945.jpg" alt="Foto 1">
-<img src="IMG-20260506-WA0118.jpg" alt="Foto 2">
-<img src="IMG-20260506-WA0127.jpg" alt="Foto 3">
-<img src="IMG-20260510-WA0066.jpg" alt="Foto 4">
+<img src="IMG-20260506-WA0118.jpg" alt="Foto 1">
+<img src="IMG-20260506-WA0127.jpg" alt="Foto 2">
+<img src="IMG-20260510-WA0066.jpg" alt="Foto 3">
 </div>
 
 </section>
@@ -215,6 +246,21 @@ document.getElementById("contador").innerHTML =
 
 setInterval(atualizar,1000);
 atualizar();
+
+function criarCoracao(){
+const coracao=document.createElement("div");
+coracao.classList.add("coracao");
+coracao.innerHTML="❤️";
+coracao.style.left=Math.random()*100+"vw";
+coracao.style.fontSize=(Math.random()*20+15)+"px";
+document.getElementById("coracoes").appendChild(coracao);
+
+setTimeout(()=>{
+coracao.remove();
+},8000);
+}
+
+setInterval(criarCoracao,500);
 
 </script>
 
